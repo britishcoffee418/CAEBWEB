@@ -1,0 +1,395 @@
+:root {
+  --verde-oscuro: #064420;
+  --blanco: #ffffff;
+  --amarillo: #f4d03f;
+  --sombra-negra: rgba(0, 0, 0, 0.6);
+}
+
+/* 🧱 Estilos generales del cuerpo del sitio */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+/* 🔝 Header fijo más compacto */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: var(--verde-oscuro);
+  color: var(--amarillo);
+  padding: 30px;              /* ⬇️ Reducido */
+  overflow: hidden;
+  z-index: 1000;
+}
+
+/* Banner arriba a la derecha */
+.banner {
+  position: absolute;
+  top: 15px;
+  right: 80px;
+  width: 220px;               /* ⬇️ Más pequeño */
+  height: auto;
+}
+
+.Logo {
+  position: absolute;
+  top: 10px;
+  left: 30px;
+  width: 80px;                /* ⬇️ Más pequeño */
+  height: auto;
+  border-radius: 40px;
+}
+
+/* Contenedor del texto centrado */
+.contenedor-texto-banner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 40px;
+}
+
+.texto-box {
+  text-align: center;
+}
+
+.texto-box h1 {
+  margin: 0;
+  font-size: 28px;            /* ⬇️ Más pequeño */
+  text-shadow: 6px 6px 10px var(--sombra-negra);
+}
+
+/* 🧭 Barra de navegación fija debajo del header */
+nav {
+  position: fixed;
+  top: 100px;                 /* ⬇️ Ajustado al nuevo header más bajo */
+  left: 0;
+  width: 100%;
+  background-color: var(--amarillo);
+  padding: 20px;              /* ⬇️ Más compacto */
+  text-align: center;
+  z-index: 999;
+}
+
+nav ul {
+  padding: 0;
+  margin: 0;
+}
+
+nav ul li {
+  display: inline;
+  margin: 10px;               /* ⬇️ Menor separación */
+}
+
+nav ul li a {
+  text-decoration: none;
+  color: var(--verde-oscuro);
+  font-weight: bold;
+  font-size: 16px;            /* ⬇️ Texto más pequeño */
+  background-color: var(--blanco);
+  padding: 12px 20px;         /* ⬇️ Botones más compactos */
+  border-radius: 30px;
+  transition: all 0.3s ease;
+  text-shadow: 1px 1px 2px var(--sombra-negra);
+  box-shadow: 2px 2px 6px var(--sombra-negra);
+}
+
+/* 🔘 Estilo para el botón activo */
+nav ul li a.active {
+  background-color: var(--verde-oscuro);
+  color: var(--blanco);
+  box-shadow: 0 0 10px #f0c0d0;
+}
+
+/* 📝 Introducción */
+.introduccion {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 30px;
+  background-color: var(--blanco);
+  border-radius: 30px;
+  box-shadow: 0 0 20px var(--verde-oscuro);
+  text-align: center;
+  margin-top: 190px;
+}
+
+.introduccion h2 {
+  color: var(--verde-oscuro);
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.introduccion p {
+  font-style: italic;
+  color: var(--verde-oscuro);
+  font-size: 18px;
+  margin-top: 10px;
+}
+
+/* 🌟 Misión y Visión */
+.mision, .vision {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 30px;
+  background-color: var(--blanco);
+  border-radius: 30px;
+  box-shadow: 0 0 20px var(--verde-oscuro);
+  text-align: center;
+}
+
+.mision h2, .vision h2 {
+  color: var(--verde-oscuro);
+  font-size: 26px;
+  margin-bottom: 15px;
+  text-transform: uppercase;
+}
+
+.mision p, .vision p {
+  font-size: 18px;
+  color: var(--verde-oscuro);
+  font-style: italic;
+}
+
+/* 🖼️ Galería */
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+  padding: 40px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.imagen {
+  background-color: var(--blanco);
+  border-radius: 20px;
+  box-shadow: 0 0 15px var(--verde-oscuro);
+  overflow: hidden;
+  text-align: center;
+  animation: fadeInUp 0.8s ease forwards;
+}
+
+.imagen img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  display: block;
+}
+
+.imagen p {
+  margin: 10px;
+  font-style: italic;
+  color: var(--verde-oscuro);
+}
+
+/* 🖼️ Animación al pasar el mouse en imágenes de galería */
+.galeria .imagen img {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.galeria .imagen img:hover {
+  transform: scale(1.05); /* ✅ se agranda un poco */
+  box-shadow: 0 6px 16px rgba(0,0,0,0.6); /* ✅ sombra más fuerte */
+}
+
+/* 🌟 Animación al pasar el mouse en imágenes de Misión y Visión */
+.mision img, .vision img {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.mision img:hover, .vision img:hover {
+  transform: scale(1.05) rotate(1deg); /* ✅ se agranda y rota ligeramente */
+  box-shadow: 0 6px 16px rgba(0,0,0,0.6);
+}
+
+
+/* 📌 Pie de página */
+footer {
+  background-color: var(--verde-oscuro);
+  color: var(--blanco);
+  text-align: center;
+  padding: 20px;              /* ⬇️ Más compacto */
+  font-size: 16px;            /* ⬇️ Texto más pequeño */
+  text-shadow: 6px 6px 10px var(--sombra-negra);
+}
+
+.footer-links {
+  margin-top: 8px;
+}
+
+.footer-links a,
+.footer-links span {
+  color: var(--blanco);
+  text-decoration: none;
+  margin: 0 8px;
+  font-weight: bold;
+  transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+  color: var(--amarillo);
+}
+
+.footer-links i {
+  margin-right: 6px;
+}
+
+/* 🎬 Animación */
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 0.8s ease forwards;
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================
+   📱 ESTILOS RESPONSIVE
+   ========================= */
+@media (max-width: 768px) {
+  /* 🔝 Header fijo */
+  header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 95%;
+    height: 80px;              /* ✅ altura fija */
+    padding: 0 10px;
+    background-color: var(--verde-oscuro);
+    z-index: 1000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Logo a la izquierda */
+  .Logo {
+    position: absolute;
+    left: 15px;                 /* ✅ más esquinado */
+    top: 50%;
+    transform: translateY(-50%);
+    width: 55px;
+    height: auto;
+  }
+
+  /* Banner a la derecha */
+  .banner {
+    position: absolute;
+    right: 5px;                /* ✅ más esquinado */
+    top: 50%;
+    transform: translateY(-50%);
+    width: 120px;              /* ✅ tamaño ajustado */
+    height: auto;
+  }
+
+  /* Texto centrado, movido un poco más a la izquierda */
+  .contenedor-texto-banner {
+    flex: 1;
+    text-align: center;
+    padding: 0 115px 0 80px;    /* ✅ más espacio a la derecha, empuja a la izquierda */
+  }
+
+  .texto-box h1 {
+    font-size: 15px;
+    line-height: 1.3;
+    margin: 0;
+    word-wrap: break-word;
+    white-space: normal;
+    color: var(--amarillo);
+  }
+
+  /* 🧭 Nav fijo justo debajo del header */
+  nav {
+    position: fixed;
+    top: 80px;                 /* ✅ pegado al header */
+    left: 0;
+    width: 100%;
+    background-color: var(--amarillo);
+    padding: 12px;             /* ✅ más grande */
+    z-index: 999;
+  }
+
+ nav ul {
+  display: flex;
+  flex-direction: row;       /* ✅ horizontal */
+  justify-content: flex-start; /* ✅ los mueve a la izquierda */
+  gap: 12px;                  /* ✅ menos espacio entre botones */
+  margin: 0;
+  padding: 0 5px;            /* ✅ un poco de margen interno */
+}
+
+
+  nav ul li {
+    display: inline-block;
+    margin: 0;
+  }
+
+nav ul li a {
+  font-size: 13px;           /* ✅ más pequeños para que quepan todos */
+  padding: 6px 8px;          /* ✅ compactos */
+  border-radius: 12px;
+  white-space: nowrap;       /* ✅ evita que se corte el texto */
+}
+
+  /* 📝 Introducción */
+  .introduccion {
+    max-width: 100%;        /* ✅ Que no se salga */
+    margin: 20px;           /* ✅ Márgenes más pequeños */
+    padding: 20px;          /* ✅ Ajuste interno */
+    border-radius: 20px;
+    margin-top: 160px;
+  }
+
+  .introduccion p {
+    font-size: 16px;
+  }
+
+ /* 📝 Introducción */
+  .mision {
+    max-width: 100%;        /* ✅ Que no se salga */
+    margin: 20px;           /* ✅ Márgenes más pequeños */
+    padding: 20px;          /* ✅ Ajuste interno */
+    border-radius: 20px;
+  }
+
+  .mision p {
+    font-size: 16px;
+  }
+
+   /* 📝 Introducción */
+  .vision {
+    max-width: 100%;        /* ✅ Que no se salga */
+    margin: 20px;           /* ✅ Márgenes más pequeños */
+    padding: 20px;          /* ✅ Ajuste interno */
+    border-radius: 20px;
+  }
+
+  .vision p {
+    font-size: 16px;
+  }
+
+  /* 🖼️ Galería */
+  .imagen img {
+    height: 150px;
+  }
+
+  /* 📌 Footer */
+  .footer-links {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .footer-links a {
+    margin: 1px;
+    font-size: 16px;
+  }
+}
